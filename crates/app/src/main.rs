@@ -826,10 +826,7 @@ fn run() -> anyhow::Result<()> {
             s.last_version = now.into();
             let _ = mgr.set_settings(s);
             just_updated = updated;
-            if updated {
-                let ui = ui.clone();
-                Timer::single_shot(Duration::from_millis(1500), move || extra::whats_new(&ui));
-            }
+            // the "what's new" window is no longer shown on startup
         }
     }
     // the size the user gave the main window last time

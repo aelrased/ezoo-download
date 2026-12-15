@@ -482,6 +482,7 @@ thread_local! {
 
 /// After an update: what is new, in its own window (right to left in
 /// Arabic), with a word about supporting the free program.
+#[allow(dead_code)]
 pub(crate) fn whats_new(ui: &Ui) {
     let Ok(d) = WhatsNewDialog::new() else { return };
     crate::set_theme_of(d.global::<Theme>(), &crate::Look::of(&ui.ctx.mgr.settings()));
