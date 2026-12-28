@@ -868,11 +868,15 @@ impl Worker {
                 // came back, so it is another version - or the same file
                 // under another name on another server of the same site
                 if status == StatusCode::OK && version.is_some() {
-                    let theirs = resp.headers().get(reqwest::header::ETAG).and_then(|v| v.to_str().ok()).map(|s| s.trim().to_string());
                     let same_size = resp.content_length().is_some() && resp.content_length() == self.job.total_size;
-                    if same_size && theirs != version {
-                        // each server of the site names it its own way: asked
-                        // again without the name (the bytes before are still compared)
+                    if same_size {
+                        // the server ignored the range: either it names the
+                        // version its own way (each server of the site does),
+                        // or it drops the range whenever "If-Range" is there
+                        // (GitLab does, even when the name matches exactly).
+                        // Ask again without the name (the bytes before are
+                        // still compared, and the size and part checks above
+                        // and below still guard the file)
                         *self.job.check.version.lock_ok() = None;
                         return Err(Again("asked again without the version check").into());
                     }
