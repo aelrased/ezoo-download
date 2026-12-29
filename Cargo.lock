@@ -1821,7 +1821,7 @@ dependencies = [
 
 [[package]]
 name = "ezoo-cli"
-version = "1.4.0"
+version = "1.4.1"
 dependencies = [
  "anyhow",
  "serde_json",
@@ -1830,7 +1830,7 @@ dependencies = [
 
 [[package]]
 name = "ezoo-host"
-version = "1.4.0"
+version = "1.4.1"
 dependencies = [
  "ring",
  "serde_json",
@@ -6799,7 +6799,7 @@ dependencies = [
 
 [[package]]
 name = "swiftget"
-version = "1.4.0"
+version = "1.4.1"
 dependencies = [
  "anyhow",
  "arboard",
@@ -6826,7 +6826,7 @@ dependencies = [
 
 [[package]]
 name = "swiftget-engine"
-version = "1.4.0"
+version = "1.4.1"
 dependencies = [
  "aes",
  "anyhow",
